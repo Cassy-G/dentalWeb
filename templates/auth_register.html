@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Register · DentalCare{% endblock %}
+{% block content %}
+<div class="container narrow">
+  <h1>Register</h1>
+  {% for m in get_flashed_messages(with_categories=true) %}
+    <div class="flash {{ m[0] }}">{{ m[1] }}</div>
+  {% endfor %}
+  <form method="post" class="form">
+    <label>Full name<input name="name" required></label>
+    <label>Email<input name="email" type="email" required></label>
+    <label>Password<input name="password" type="password" required></label>
+    <label>Contact<input name="contact"></label>
+    <label>Role
+      <select name="role">
+        <option>Staff</option>
+        <option>Admin</option>
+        <option>Dentist</option>
+      </select>
+    </label>
+    <label>Specialty (if Dentist)<input name="specialty" placeholder="General Dentistry"></label>
+    <button class="btn btn-primary" type="submit">Create account</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Super Admin · DentalCare{% endblock %}
+{% block content %}
+<div class="container">
+  <h1>Super Admin</h1>
+  <ul class="bullets">
+    <li>Accounts: {{ counts['tbl_accounts'] }}</li>
+    <li>Patients: {{ counts['tbl_patients'] }}</li>
+    <li>Dentists: {{ counts['tbl_dentists'] }}</li>
+    <li>Appointments: {{ counts['tbl_appointments'] }}</li>
+  </ul>
+  <form method="post" action="/super-admin/reset" onsubmit="return confirm('This will delete ALL data except Super Admin. Continue?')">
+    <button class="btn btn-danger" type="submit">Reset All Data</button>
+  </form>
+</div>
+{% endblock %}
